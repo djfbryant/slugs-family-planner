@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Planner Dashboard Designs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #f97316;
+        --primary-hover: #ea580c;
+        --secondary: #3b82f6;
+        --tertiary: #22c55e;
+        --warning: #eab308;
+        --error: #ef4444;
+        --surface: #ffffff;
+        --surface-soft: #f9fafb;
+        --surface-warm: #fff7ed;
+        --line: #e5e7eb;
+        --line-strong: #d1d5db;
+        --text: #111827;
+        --muted: #6b7280;
+        --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%);
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f3f4f6;
+        color: var(--text);
+        font-family: "Poppins", system-ui, sans-serif;
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      .prototype-frame {
+        max-width: 1360px;
+        margin: 0 auto;
+      }
+
+      .prototype-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: "Fredoka", system-ui, sans-serif;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        font-size: 36px;
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .tabs {
+        display: inline-flex;
+        gap: 8px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .tab {
+        border: 0;
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        background: transparent;
+        color: #4b5563;
+        font: 600 14px "Poppins", system-ui, sans-serif;
+        cursor: pointer;
+      }
+
+      .tab[aria-selected="true"] {
+        background: var(--surface-warm);
+        color: var(--primary);
+        box-shadow: inset 0 0 0 1px var(--primary);
+      }
+
+      .design {
+        display: none;
+      }
+
+      .design.active {
+        display: block;
+      }
+
+      .ipad {
+        aspect-ratio: 4 / 3;
+        min-height: 760px;
+        border: 12px solid #111827;
+        border-radius: 28px;
+        background: var(--surface);
+        overflow: hidden;
+        box-shadow: 0 22px 45px rgb(17 24 39 / 22%);
+      }
+
+      .dashboard {
+        height: 100%;
+        display: grid;
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .dash-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .date-stack h2 {
+        font-size: 30px;
+        line-height: 1.2;
+      }
+
+      .date-stack p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .chip-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        border-radius: 9999px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+
+      .chip.current {
+        background: #bbf7d0;
+        color: #15803d;
+      }
+
+      .chip.info {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+
+      .chip.warn {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .chip.neutral {
+        background: #f3f4f6;
+        color: #4b5563;
+      }
+
+      .top-strip {
+        display: grid;
+        gap: 10px;
+      }
+
+      .top-strip h3,
+      .week h3 {
+        font-size: 18px;
+        line-height: 1.35;
+      }
+
+      .strip-items {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .strip-item,
+      .event-card,
+      .week-card,
+      .status-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        box-shadow: var(--shadow-md);
+      }
+
+      .strip-item {
+        min-height: 64px;
+        padding: 12px;
+        border-left: 4px solid var(--secondary);
+      }
+
+      .strip-item strong,
+      .event-card strong {
+        display: block;
+        overflow: hidden;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .strip-item span,
+      .event-card span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .grid-shell {
+        position: relative;
+        display: grid;
+        grid-template-columns: 66px repeat(3, minmax(0, 1fr));
+        min-height: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      }
+
+      .time-axis {
+        display: grid;
+        grid-template-rows: 44px repeat(8, 1fr);
+        border-right: 1px solid var(--line);
+        background: var(--surface-soft);
+      }
+
+      .time-axis div {
+        display: flex;
+        align-items: start;
+        justify-content: center;
+        padding-top: 8px;
+        border-bottom: 1px solid #f3f4f6;
+        color: var(--muted);
+        font-family: "Roboto Mono", monospace;
+        font-size: 11px;
+      }
+
+      .person-column {
+        position: relative;
+        display: grid;
+        grid-template-rows: 44px 1fr;
+        border-right: 1px solid var(--line);
+        min-width: 0;
+      }
+
+      .person-column:last-child {
+        border-right: 0;
+      }
+
+      .person-head {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 700;
+      }
+
+      .avatar-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 9999px;
+        background: var(--person-color);
+      }
+
+      .lane {
+        position: relative;
+        min-height: 410px;
+        background: repeating-linear-gradient(
+          to bottom,
+          #ffffff 0,
+          #ffffff 51px,
+          #f3f4f6 52px
+        );
+      }
+
+      .now-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 31%;
+        z-index: 5;
+        height: 2px;
+        background: var(--primary);
+        box-shadow: 0 0 0 3px rgb(249 115 22 / 18%);
+      }
+
+      .now-line::before {
+        content: "Now";
+        position: absolute;
+        top: -14px;
+        left: 8px;
+        border-radius: 9999px;
+        padding: 2px 8px;
+        background: var(--primary);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .event-card {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        min-height: 56px;
+        padding: 10px 12px;
+        border-left: 5px solid var(--person-color);
+        overflow: hidden;
+      }
+
+      .event-card.overlap-a {
+        right: 44%;
+      }
+
+      .event-card.overlap-b {
+        left: 58%;
+      }
+
+      .week {
+        display: grid;
+        gap: 10px;
+      }
+
+      .week-row {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .week-card {
+        min-height: 76px;
+        padding: 10px;
+      }
+
+      .week-card strong {
+        display: block;
+        font-size: 13px;
+        line-height: 1.2;
+      }
+
+      .dots {
+        display: flex;
+        gap: 5px;
+        margin-top: 12px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background: var(--person-color);
+      }
+
+      .concept-note {
+        margin-top: 14px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        color: #374151;
+        font-size: 14px;
+        line-height: 1.5;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .wall-board {
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        background: #ffffff;
+      }
+
+      .wall-board .grid-shell {
+        min-height: 450px;
+      }
+
+      .learnflow {
+        grid-template-columns: 1fr 260px;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        background: linear-gradient(180deg, #fff7ed 0, #ffffff 28%);
+      }
+
+      .learnflow .dash-topbar,
+      .learnflow .top-strip {
+        grid-column: 1 / -1;
+      }
+
+      .learnflow .main-area {
+        display: grid;
+        min-height: 0;
+        gap: 16px;
+      }
+
+      .learnflow .side-rail {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+
+      .status-card {
+        padding: 16px;
+      }
+
+      .status-card h4 {
+        font-size: 18px;
+      }
+
+      .progress-bar {
+        height: 10px;
+        margin-top: 12px;
+        border-radius: 9999px;
+        background: #fed7aa;
+        overflow: hidden;
+      }
+
+      .progress-bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary);
+      }
+
+      .learnflow .strip-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .learnflow .week-row {
+        grid-template-columns: 1fr;
+      }
+
+      .learnflow .week-card {
+        min-height: 58px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+
+      .ops-board {
+        grid-template-rows: auto 92px minmax(0, 1fr) 96px;
+        gap: 10px;
+        padding: 16px;
+        background: var(--surface-soft);
+      }
+
+      .ops-board .dash-topbar {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+      }
+
+      .ops-board .date-stack h2 {
+        font-size: 26px;
+      }
+
+      .ops-board .strip-items {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .ops-board .strip-item {
+        min-height: 54px;
+        padding: 8px 10px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .ops-board .grid-shell {
+        min-height: 500px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .ops-board .week-row {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+
+      .ops-board .week-card {
+        min-height: 62px;
+        padding: 8px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      @media (max-width: 980px) {
+        .page {
+          padding: 12px;
+        }
+
+        .prototype-header {
+          grid-template-columns: 1fr;
+        }
+
+        .tabs {
+          width: 100%;
+          overflow-x: auto;
+        }
+
+        .tab {
+          flex: 1 0 auto;
+        }
+
+        .ipad {
+          min-height: 720px;
+          border-width: 6px;
+          border-radius: 18px;
+        }
+
+        .dashboard,
+        .learnflow {
+          grid-template-columns: 1fr;
+          padding: 12px;
+        }
+
+        .learnflow .side-rail {
+          display: none;
+        }
+
+        .strip-items,
+        .learnflow .strip-items,
+        .ops-board .strip-items {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-shell {
+          grid-template-columns: 48px repeat(3, minmax(150px, 1fr));
+          overflow-x: auto;
+        }
+
+        .week-row,
+        .ops-board .week-row {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="prototype-frame">
+        <header class="prototype-header">
+          <div>
+            <h1>Family Planner Dashboard Concepts</h1>
+            <p class="subtitle">
+              Three visual directions using the LearnFlow design system against the PRD.
+            </p>
+          </div>
+          <nav class="tabs" aria-label="Design options">
+            <button class="tab" aria-selected="true" data-target="wall-board">Wall Board</button>
+            <button class="tab" aria-selected="false" data-target="learnflow">LearnFlow Adapted</button>
+            <button class="tab" aria-selected="false" data-target="ops-board">Operations Board</button>
+          </nav>
+        </header>
+
+        <section class="design active" id="wall-board">
+          <div class="ipad">
+            <div class="dashboard wall-board">
+              <div class="dash-topbar">
+                <div class="date-stack">
+                  <h2>Today, Sunday 21 June</h2>
+                  <p>Window: today plus 7-day Week Overview. Last refreshed 08:45.</p>
+                </div>
+                <div class="chip-row">
+                  <span class="chip current">Feeds current</span>
+                  <span class="chip info">Clerk signed in</span>
+                  <span class="chip neutral">Next refresh 09:00</span>
+                </div>
+              </div>
+
+              <section class="top-strip" aria-label="Top Strip">
+                <h3>Top Strip</h3>
+                <div class="strip-items">
+                  <article class="strip-item"><strong>School INSET day</strong><span>All-day Event</span></article>
+                  <article class="strip-item"><strong>Family dinner prep</strong><span>Shared Feed</span></article>
+                  <article class="strip-item"><strong>Bin day</strong><span>Shared Feed</span></article>
+                  <article class="strip-item"><strong>Grandad birthday</strong><span>All-day Event</span></article>
+                </div>
+              </section>
+
+              <section class="grid-shell" aria-label="Day Grid">
+                <div class="time-axis">
+                  <div></div><div>06:00</div><div>08:00</div><div>10:00</div><div>12:00</div><div>14:00</div><div>16:00</div><div>18:00</div><div>20:00</div>
+                </div>
+                <div class="person-column" style="--person-color: var(--primary)">
+                  <div class="person-head"><span class="avatar-dot"></span>You</div>
+                  <div class="lane">
+                    <div class="now-line"></div>
+                    <article class="event-card" style="top: 12%; height: 76px"><strong>Design review</strong><span>08:30 to 09:30</span></article>
+                    <article class="event-card" style="top: 52%; height: 72px"><strong>Pick up parcel</strong><span>15:10 to 15:45</span></article>
+                  </div>
+                </div>
+                <div class="person-column" style="--person-color: var(--secondary)">
+                  <div class="person-head"><span class="avatar-dot"></span>Wife</div>
+                  <div class="lane">
+                    <div class="now-line"></div>
+                    <article class="event-card overlap-a" style="top: 23%; height: 86px"><strong>Clinic</strong><span>10:00</span></article>
+                    <article class="event-card overlap-b" style="top: 27%; height: 70px"><strong>Call</strong><span>10:20</span></article>
+                    <article class="event-card" style="top: 69%; height: 64px"><strong>Yoga</strong><span>18:15</span></article>
+                  </div>
+                </div>
+                <div class="person-column" style="--person-color: var(--tertiary)">
+                  <div class="person-head"><span class="avatar-dot"></span>Daughter</div>
+                  <div class="lane">
+                    <div class="now-line"></div>
+                    <article class="event-card" style="top: 8%; height: 56px"><strong>Swimming</strong><span>07:45</span></article>
+                    <article class="event-card" style="top: 44%; height: 80px"><strong>Playdate with Isla</strong><span>14:00 to 15:00</span></article>
+                  </div>
+                </div>
+              </section>
+
+              <section class="week" aria-label="Week Overview">
+                <h3>Week Overview</h3>
+                <div class="week-row">
+                  <article class="week-card"><strong>Sun 21</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--secondary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Mon 22</strong><div class="dots"><span class="dot" style="--person-color: var(--secondary)"></span></div></article>
+                  <article class="week-card"><strong>Tue 23</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Wed 24</strong><div class="dots"><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Thu 25</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span></div></article>
+                  <article class="week-card"><strong>Fri 26</strong><div class="dots"><span class="dot" style="--person-color: var(--secondary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Sat 27</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--secondary)"></span></div></article>
+                </div>
+              </section>
+            </div>
+          </div>
+          <p class="concept-note">
+            Wall Board makes the Day Grid the clear hero. LearnFlow color is used for status and identity, but the composition stays calm for wall-distance scanning.
+          </p>
+        </section>
+
+        <section class="design" id="learnflow">
+          <div class="ipad">
+            <div class="dashboard learnflow">
+              <div class="dash-topbar">
+                <div class="date-stack">
+                  <h2>Household progress through today</h2>
+                  <p>Sunday 21 June. Today in detail, week ahead in compact status cards.</p>
+                </div>
+                <div class="chip-row">
+                  <span class="chip current">4 of 9 Events done</span>
+                  <span class="chip warn">School Feed stale</span>
+                  <span class="chip info">Signed in Viewer</span>
+                </div>
+              </div>
+
+              <section class="top-strip" aria-label="Top Strip">
+                <h3>Shared and All-day Events</h3>
+                <div class="strip-items">
+                  <article class="strip-item"><strong>School INSET day</strong><span>All-day Event</span></article>
+                  <article class="strip-item"><strong>Family dinner prep</strong><span>Shared Feed</span></article>
+                  <article class="strip-item"><strong>Grandad birthday</strong><span>All-day Event</span></article>
+                </div>
+              </section>
+
+              <div class="main-area">
+                <section class="grid-shell" aria-label="Day Grid">
+                  <div class="time-axis">
+                    <div></div><div>06:00</div><div>08:00</div><div>10:00</div><div>12:00</div><div>14:00</div><div>16:00</div><div>18:00</div><div>20:00</div>
+                  </div>
+                  <div class="person-column" style="--person-color: var(--primary)">
+                    <div class="person-head"><span class="avatar-dot"></span>You</div>
+                    <div class="lane">
+                      <div class="now-line"></div>
+                      <article class="event-card" style="top: 10%; height: 80px"><strong>Design review</strong><span>Focus block</span></article>
+                      <article class="event-card" style="top: 55%; height: 68px"><strong>Parcel pickup</strong><span>Quick errand</span></article>
+                    </div>
+                  </div>
+                  <div class="person-column" style="--person-color: var(--secondary)">
+                    <div class="person-head"><span class="avatar-dot"></span>Wife</div>
+                    <div class="lane">
+                      <div class="now-line"></div>
+                      <article class="event-card" style="top: 24%; height: 80px"><strong>Clinic</strong><span>10:00 to 11:00</span></article>
+                      <article class="event-card" style="top: 70%; height: 64px"><strong>Yoga</strong><span>18:15</span></article>
+                    </div>
+                  </div>
+                  <div class="person-column" style="--person-color: var(--tertiary)">
+                    <div class="person-head"><span class="avatar-dot"></span>Daughter</div>
+                    <div class="lane">
+                      <div class="now-line"></div>
+                      <article class="event-card" style="top: 7%; height: 58px"><strong>Swimming</strong><span>07:45</span></article>
+                      <article class="event-card" style="top: 43%; height: 86px"><strong>Playdate with Isla</strong><span>14:00 to 15:00</span></article>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="side-rail">
+                <article class="status-card">
+                  <h4>Today score</h4>
+                  <p class="subtitle">Completed and upcoming household Events.</p>
+                  <div class="progress-bar"><span style="width: 44%"></span></div>
+                </article>
+                <article class="status-card">
+                  <h4>Feed health</h4>
+                  <p class="subtitle">One stale Feed. Last useful view is still shown.</p>
+                  <span class="chip warn">Partial failure</span>
+                </article>
+                <section class="week" aria-label="Week Overview">
+                  <h3>Week Overview</h3>
+                  <div class="week-row">
+                    <article class="week-card"><strong>Mon 22</strong><div class="dots"><span class="dot" style="--person-color: var(--secondary)"></span></div></article>
+                    <article class="week-card"><strong>Tue 23</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                    <article class="week-card"><strong>Wed 24</strong><div class="dots"><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                    <article class="week-card"><strong>Thu 25</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span></div></article>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </div>
+          <p class="concept-note">
+            LearnFlow Adapted leans into progress and status language from the design system. It is friendlier and more energetic, but the side rail competes more with the Day Grid.
+          </p>
+        </section>
+
+        <section class="design" id="ops-board">
+          <div class="ipad">
+            <div class="dashboard ops-board">
+              <div class="dash-topbar">
+                <div class="date-stack">
+                  <h2>Sunday 21 June</h2>
+                  <p>Current Window. Updated 08:45. Refresh in 15 minutes.</p>
+                </div>
+                <div class="chip-row">
+                  <span class="chip current">Current</span>
+                  <span class="chip neutral">3 People</span>
+                  <span class="chip info">8 Feeds</span>
+                  <span class="chip warn">1 stale</span>
+                </div>
+              </div>
+
+              <section class="top-strip" aria-label="Top Strip">
+                <div class="strip-items">
+                  <article class="strip-item"><strong>School INSET day</strong><span>All day</span></article>
+                  <article class="strip-item"><strong>Family dinner prep</strong><span>Shared</span></article>
+                  <article class="strip-item"><strong>Bin day</strong><span>Shared</span></article>
+                  <article class="strip-item"><strong>Grandad birthday</strong><span>All day</span></article>
+                  <article class="strip-item"><strong>Groceries arrive</strong><span>Shared timed</span></article>
+                </div>
+              </section>
+
+              <section class="grid-shell" aria-label="Day Grid">
+                <div class="time-axis">
+                  <div></div><div>06</div><div>08</div><div>10</div><div>12</div><div>14</div><div>16</div><div>18</div><div>20</div>
+                </div>
+                <div class="person-column" style="--person-color: var(--primary)">
+                  <div class="person-head"><span class="avatar-dot"></span>You</div>
+                  <div class="lane">
+                    <div class="now-line"></div>
+                    <article class="event-card" style="top: 11%; height: 70px"><strong>Design review</strong><span>08:30</span></article>
+                    <article class="event-card" style="top: 35%; height: 54px"><strong>Call</strong><span>12:10</span></article>
+                    <article class="event-card" style="top: 55%; height: 58px"><strong>Parcel</strong><span>15:10</span></article>
+                  </div>
+                </div>
+                <div class="person-column" style="--person-color: var(--secondary)">
+                  <div class="person-head"><span class="avatar-dot"></span>Wife</div>
+                  <div class="lane">
+                    <div class="now-line"></div>
+                    <article class="event-card overlap-a" style="top: 23%; height: 82px"><strong>Clinic</strong><span>10:00</span></article>
+                    <article class="event-card overlap-b" style="top: 27%; height: 58px"><strong>Call</strong><span>10:20</span></article>
+                    <article class="event-card" style="top: 69%; height: 58px"><strong>Yoga</strong><span>18:15</span></article>
+                  </div>
+                </div>
+                <div class="person-column" style="--person-color: var(--tertiary)">
+                  <div class="person-head"><span class="avatar-dot"></span>Daughter</div>
+                  <div class="lane">
+                    <div class="now-line"></div>
+                    <article class="event-card" style="top: 7%; height: 50px"><strong>Swimming</strong><span>07:45</span></article>
+                    <article class="event-card" style="top: 44%; height: 74px"><strong>Playdate with Isla</strong><span>14:00</span></article>
+                  </div>
+                </div>
+              </section>
+
+              <section class="week" aria-label="Week Overview">
+                <div class="week-row">
+                  <article class="week-card"><strong>Sun</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--secondary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Mon</strong><div class="dots"><span class="dot" style="--person-color: var(--secondary)"></span></div></article>
+                  <article class="week-card"><strong>Tue</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Wed</strong><div class="dots"><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Thu</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span></div></article>
+                  <article class="week-card"><strong>Fri</strong><div class="dots"><span class="dot" style="--person-color: var(--secondary)"></span><span class="dot" style="--person-color: var(--tertiary)"></span></div></article>
+                  <article class="week-card"><strong>Sat</strong><div class="dots"><span class="dot" style="--person-color: var(--primary)"></span><span class="dot" style="--person-color: var(--secondary)"></span></div></article>
+                  <article class="week-card"><strong>Next</strong><div class="dots"><span class="dot" style="--person-color: var(--line-strong)"></span></div></article>
+                </div>
+              </section>
+            </div>
+          </div>
+          <p class="concept-note">
+            Operations Board is the densest option. It is efficient for repeated scanning and failure/status awareness, but it feels less warm than the LearnFlow source system.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const tabs = Array.from(document.querySelectorAll(".tab"));
+      const designs = Array.from(document.querySelectorAll(".design"));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.target;
+
+          tabs.forEach((item) => {
+            item.setAttribute("aria-selected", String(item === tab));
+          });
+
+          designs.forEach((design) => {
+            design.classList.toggle("active", design.id === target);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
