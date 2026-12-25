@@ -22,9 +22,14 @@ _Avoid_: User, login
 
 **Feed**:
 A single iCal URL that events are pulled from. A Feed is either assigned to one Person
-or marked Shared. The unit of configuration. A Google calendar is just a Feed (consumed
-via its secret iCal URL).
+or marked Shared. The unit of iCal configuration. Feed URLs are saved server-side and
+masked in settings/API responses.
 _Avoid_: Calendar, source, subscription, integration
+
+**Google Calendar Source**:
+A Google Calendar selected from a connected Google account. It is assigned to one
+Person or marked Shared and normalizes into the same Event contract as Feeds.
+_Avoid_: Feed, secret iCal URL
 
 **Shared Feed**:
 A Feed belonging to the whole household rather than one Person (e.g. Family, Holidays).

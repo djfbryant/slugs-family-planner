@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home — Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* Twilight ambient palette — deep indigo night to soft horizon */
+    --bg-0:#0a0e1a;
+    --bg-1:#11162a;
+    --bg-2:#1a2138;
+    --ink:#eef1fb;
+    --ink-soft:#aab2cf;
+    --ink-faint:#6b7493;
+    --line:rgba(170,178,207,0.10);
+    --line-strong:rgba(170,178,207,0.18);
+
+    /* Person signature lights */
+    --dad:#5fb3d6;     /* cool slate-cyan */
+    --mum:#d68fb8;     /* warm rose */
+    --maya:#e6c15f;    /* golden amber */
+
+    /* The "now" meridian glow */
+    --now:#fff4d6;
+
+    --useful-start:7;  /* 07:00 */
+    --useful-end:21;   /* 21:00 */
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg-0);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- Ambient sky background, subtly reflects time of day ---- */
+  .sky{
+    position:fixed;inset:0;z-index:0;
+    background:
+      radial-gradient(120% 80% at 78% -10%, rgba(110,90,160,0.45), transparent 55%),
+      radial-gradient(90% 70% at 12% 110%, rgba(40,80,120,0.40), transparent 55%),
+      linear-gradient(180deg,var(--bg-0) 0%,var(--bg-1) 45%,var(--bg-2) 100%);
+  }
+  .aurora{
+    position:fixed;inset:-20%;z-index:0;
+    background:
+      radial-gradient(40% 30% at 30% 35%, rgba(95,179,214,0.10), transparent 70%),
+      radial-gradient(45% 35% at 70% 55%, rgba(214,143,184,0.09), transparent 70%);
+    filter:blur(12px);
+    animation:drift 64s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{transform:translate3d(-2%, -1%,0) scale(1.02);}
+    100%{transform:translate3d(2%, 2%,0) scale(1.06);}
+  }
+  /* faint stars for the evening */
+  .stars{position:fixed;inset:0;z-index:0;opacity:.55;
+    background-image:
+      radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 62% 12%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1px 1px at 84% 30%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1px 1px at 38% 8%,  rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 92% 16%, rgba(255,255,255,.5), transparent);
+    animation:twinkle 9s ease-in-out infinite alternate;}
+  @keyframes twinkle{0%{opacity:.35}100%{opacity:.7}}
+
+  .stage{position:relative;z-index:2;height:100vh;display:grid;
+    grid-template-rows:auto 1fr auto;padding:30px 44px 22px;gap:14px;}
+
+  /* ============ HEADER ============ */
+  header{display:flex;align-items:flex-end;justify-content:space-between;}
+  .date-block{display:flex;align-items:baseline;gap:18px;}
+  .day-name{font-family:'Fraunces',serif;font-weight:400;font-size:46px;
+    letter-spacing:.5px;line-height:1;}
+  .day-sub{font-size:15px;color:var(--ink-soft);letter-spacing:.18em;
+    text-transform:uppercase;}
+  .clock{font-family:'Fraunces',serif;font-weight:300;font-size:40px;
+    letter-spacing:1px;color:var(--ink);text-align:right;line-height:1;}
+  .clock small{display:block;font-family:'Inter';font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-faint);margin-top:6px;}
+
+  /* ============ HOUSEHOLD AMBIENT CONTEXT ============ */
+  .household{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px;}
+  .chip{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 12px;
+    border:1px solid var(--line-strong);border-radius:999px;
+    background:rgba(255,255,255,0.025);backdrop-filter:blur(4px);
+    font-size:13.5px;color:var(--ink-soft);letter-spacing:.01em;}
+  .chip .ic{width:18px;height:18px;display:grid;place-items:center;opacity:.85;}
+  .chip.featured{color:var(--ink);border-color:rgba(255,244,214,0.30);
+    background:linear-gradient(180deg,rgba(255,244,214,0.10),rgba(255,244,214,0.02));}
+  .chip.featured .glow{width:7px;height:7px;border-radius:50%;background:var(--now);
+    box-shadow:0 0 12px 2px rgba(255,244,214,.6);}
+
+  /* ============ THE ARC — main canvas ============ */
+  .arc-wrap{position:relative;align-self:stretch;}
+  .arc{position:absolute;inset:0;}
+
+  /* lane labels (people) on the left */
+  .people-legend{position:absolute;left:0;top:0;display:flex;gap:26px;
+    align-items:center;}
+  .who{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink-soft);}
+  .who .dot{width:11px;height:11px;border-radius:50%;}
+  .who.dad .dot{background:var(--dad);box-shadow:0 0 10px rgba(95,179,214,.6);}
+  .who.mum .dot{background:var(--mum);box-shadow:0 0 10px rgba(214,143,184,.6);}
+  .who.maya .dot{background:var(--maya);box-shadow:0 0 10px rgba(230,193,95,.6);}
+
+  /* Event tokens float along the arc; positioned by JS-free inline style */
+  .event{position:absolute;transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    text-align:center;width:138px;}
+  .event .pill{padding:9px 14px;border-radius:14px;
+    background:rgba(20,26,46,0.62);backdrop-filter:blur(7px);
+    border:1px solid var(--line-strong);
+    box-shadow:0 8px 30px rgba(0,0,0,.35);min-width:118px;}
+  .event .t{font-size:11px;letter-spacing:.06em;color:var(--ink-faint);
+    margin-bottom:2px;font-variant-numeric:tabular-nums;}
+  .event .label{font-size:14px;color:var(--ink);font-weight:500;line-height:1.2;}
+  .event .stem{width:2px;height:18px;border-radius:2px;}
+  .event .node{width:13px;height:13px;border-radius:50%;border:2px solid var(--bg-0);
+    position:relative;}
+
+  /* person colour accents */
+  .ev-dad .stem{background:linear-gradient(var(--dad),transparent);}
+  .ev-dad .node{background:var(--dad);box-shadow:0 0 14px 2px rgba(95,179,214,.55);}
+  .ev-dad .pill{border-color:rgba(95,179,214,0.35);}
+  .ev-mum .stem{background:linear-gradient(var(--mum),transparent);}
+  .ev-mum .node{background:var(--mum);box-shadow:0 0 14px 2px rgba(214,143,184,.55);}
+  .ev-mum .pill{border-color:rgba(214,143,184,0.35);}
+  .ev-maya .stem{background:linear-gradient(var(--maya),transparent);}
+  .ev-maya .node{background:var(--maya);box-shadow:0 0 14px 2px rgba(230,193,95,.55);}
+  .ev-maya .pill{border-color:rgba(230,193,95,0.35);}
+
+  /* household lunch event — neutral, larger */
+  .ev-home .pill{background:rgba(255,244,214,0.07);
+    border-color:rgba(255,244,214,0.30);}
+  .ev-home .node{background:var(--now);box-shadow:0 0 16px 3px rgba(255,244,214,.55);}
+  .ev-home .stem{background:linear-gradient(var(--now),transparent);}
+
+  /* Past events gently recede */
+  .event.past{opacity:.34;filter:saturate(.6);}
+  .event.past .pill{box-shadow:none;}
+
+  /* the NOW meridian — a glowing vertical band */
+  .meridian{position:absolute;top:-10px;bottom:-10px;width:2px;
+    background:linear-gradient(var(--now),rgba(255,244,214,.15));
+    box-shadow:0 0 24px 5px rgba(255,244,214,.30);transform:translateX(-50%);}
+  .meridian::before{content:'';position:absolute;top:-2px;left:50%;
+    transform:translateX(-50%);width:9px;height:9px;border-radius:50%;
+    background:var(--now);box-shadow:0 0 16px 4px rgba(255,244,214,.7);
+    animation:pulse 3.4s ease-in-out infinite;}
+  .meridian .lab{position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--now);
+    white-space:nowrap;text-shadow:0 0 12px rgba(255,244,214,.5);}
+  @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:1}
+    50%{transform:translateX(-50%) scale(1.5);opacity:.65}}
+
+  /* hour ticks along the bottom of the arc */
+  .hours{position:absolute;left:0;right:0;bottom:0;height:1px;}
+  .tick{position:absolute;bottom:0;transform:translateX(-50%);
+    font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;
+    padding-bottom:4px;font-variant-numeric:tabular-nums;}
+  .tick::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:1px;height:6px;background:var(--line-strong);}
+
+  /* the daylight arc line drawn in SVG */
+  .arcline{position:absolute;inset:0;width:100%;height:100%;}
+
+  /* ============ NEXT 7 DAYS — horizon ribbon ============ */
+  .horizon{display:flex;gap:0;border-top:1px solid var(--line);padding-top:14px;}
+  .hday{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;
+    padding:0 4px;position:relative;}
+  .hday + .hday::before{content:'';position:absolute;left:0;top:6px;bottom:6px;
+    width:1px;background:var(--line);}
+  .hday .dname{font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);}
+  .hday .dnum{font-family:'Fraunces',serif;font-size:17px;color:var(--ink-soft);}
+  .hday .orbs{display:flex;gap:5px;height:14px;align-items:center;}
+  .orb{width:7px;height:7px;border-radius:50%;opacity:.85;}
+  .orb.dad{background:var(--dad);box-shadow:0 0 7px rgba(95,179,214,.5);}
+  .orb.mum{background:var(--mum);box-shadow:0 0 7px rgba(214,143,184,.5);}
+  .orb.maya{background:var(--maya);box-shadow:0 0 7px rgba(230,193,95,.5);}
+  .orb.lg{width:9px;height:9px;}
+  .hday .quiet{font-size:11px;color:var(--ink-faint);opacity:.5;}
+  .hday .note{font-size:10px;color:var(--ink-faint);letter-spacing:.04em;}
+
+  /* ============ FOOTER whisper ============ */
+  footer{display:flex;align-items:center;justify-content:space-between;
+    margin-top:2px;}
+  .live{display:flex;align-items:center;gap:9px;font-size:12px;
+    color:var(--ink-faint);letter-spacing:.04em;}
+  .live .beat{width:7px;height:7px;border-radius:50%;background:#7fd6a8;
+    box-shadow:0 0 9px rgba(127,214,168,.6);animation:beat 4s ease-in-out infinite;}
+  @keyframes beat{0%,100%{opacity:1}50%{opacity:.35}}
+  .stale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-faint);}
+  .stale .dim{width:7px;height:7px;border-radius:50%;
+    background:transparent;border:1px solid var(--ink-faint);opacity:.7;}
+
+  .signature{font-family:'Fraunces',serif;font-size:13px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--ink-faint);}
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="aurora"></div>
+  <div class="stars"></div>
+
+  <div class="stage">
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div>
+        <div class="date-block">
+          <div class="day-name">Saturday</div>
+          <div class="day-sub">21 June</div>
+        </div>
+        <div class="household">
+          <span class="chip featured"><span class="glow"></span>Family lunch · The Oak · 13:00</span>
+          <span class="chip"><span class="ic">🎂</span>Grandad's birthday</span>
+          <span class="chip"><span class="ic">🎓</span>Summer term ends</span>
+          <span class="chip"><span class="ic">♻️</span>Bin day · recycling</span>
+        </div>
+      </div>
+      <div class="clock">
+        <span id="clock">13:20</span>
+        <small>The Bryant Home</small>
+      </div>
+    </header>
+
+    <!-- ===== THE ARC ===== -->
+    <div class="arc-wrap">
+      <div class="arc" id="arc">
+
+        <!-- daylight arc guideline -->
+        <svg class="arcline" viewBox="0 0 1000 380" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="arcg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(170,178,207,0.05)"/>
+              <stop offset="50%" stop-color="rgba(255,244,214,0.22)"/>
+              <stop offset="100%" stop-color="rgba(170,178,207,0.05)"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,330 C250,60 750,60 1000,330" fill="none"
+                stroke="url(#arcg)" stroke-width="1.4"/>
+        </svg>
+
+        <div class="people-legend">
+          <span class="who dad"><span class="dot"></span>You · Dad</span>
+          <span class="who mum"><span class="dot"></span>Sarah · Mum</span>
+          <span class="who maya"><span class="dot"></span>Maya · 7</span>
+        </div>
+
+        <!-- NOW meridian (13:20) -->
+        <div class="meridian" id="meridian" style="left:45.2%;">
+          <span class="lab">now · 13:20</span>
+        </div>
+
+        <!-- Events. left% = position by clock time across 07:00–21:00.
+             top% places the token along the visual arc (later = follows curve). -->
+
+        <!-- Dad 09:00 Gym (past) -->
+        <div class="event ev-dad past" style="left:14.3%;top:38%;">
+          <div class="pill"><div class="t">09:00 — 10:00</div><div class="label">Gym</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+        <!-- Maya 10:00 Swimming (past) -->
+        <div class="event ev-maya past" style="left:21.4%;top:22%;">
+          <div class="pill"><div class="t">10:00 — 11:00</div><div class="label">Swimming lesson</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+        <!-- Mum 11:00 Yoga (past) -->
+        <div class="event ev-mum past" style="left:28.6%;top:14%;">
+          <div class="pill"><div class="t">11:00 — 12:00</div><div class="label">Yoga</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+
+        <!-- Household lunch 13:00 (just past / at the meridian) -->
+        <div class="event ev-home" style="left:42.9%;top:9%;">
+          <div class="pill"><div class="t">13:00 · together</div><div class="label">Lunch @ The Oak</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+
+        <!-- Dad 14:00 Dentist (upcoming) -->
+        <div class="event ev-dad" style="left:50%;top:14%;">
+          <div class="pill"><div class="t">14:00 — 15:30</div><div class="label">Dentist</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+
+        <!-- Maya 15:00 party (upcoming) -->
+        <div class="event ev-maya" style="left:57.1%;top:26%;">
+          <div class="pill"><div class="t">15:00 — 16:30</div><div class="label">Olivia's party</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+        <!-- Maya 15:30 cake — overlaps party, offset lower so both legible -->
+        <div class="event ev-maya" style="left:60.7%;top:48%;width:120px;">
+          <div class="pill"><div class="t">15:30 — 16:00</div><div class="label">Pick up cake</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+
+        <!-- Mum 18:30 Book club (upcoming, evening) -->
+        <div class="event ev-mum" style="left:82.1%;top:30%;">
+          <div class="pill"><div class="t">18:30 — 20:00</div><div class="label">Book club</div></div>
+          <div class="stem"></div><div class="node"></div>
+        </div>
+
+        <!-- hour ticks -->
+        <div class="hours" id="hours"></div>
+      </div>
+    </div>
+
+    <!-- ===== NEXT 7 DAYS — horizon ribbon ===== -->
+    <div class="horizon" id="horizon"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="live"><span class="beat"></span>Live · syncing every 15 min · last update 13:18</div>
+      <div class="stale"><span class="dim"></span>Maya's school calendar last seen 2 days ago</div>
+      <div class="signature">Home</div>
+    </footer>
+
+  </div>
+
+<script>
+  // ---- Live clock (the only JS; everything else is static CSS) ----
+  function tick(){
+    const now = new Date();
+    // For the mock we pin the displayed wall-time concept to 13:20 sample,
+    // but show real ticking seconds-free time so the appliance feels alive.
+    // Comment the next two lines to use real device time.
+    const h = 13, m = 20;
+    const el = document.getElementById('clock');
+    if(el) el.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  // ---- Hour ticks across the useful day 07–21 ----
+  (function(){
+    const start=7, end=21;
+    const wrap=document.getElementById('hours');
+    if(!wrap) return;
+    for(let hh=start; hh<=end; hh+=2){
+      const pct=((hh-start)/(end-start))*100;
+      const t=document.createElement('div');
+      t.className='tick';
+      t.style.left=pct+'%';
+      t.textContent=String(hh).padStart(2,'0');
+      wrap.appendChild(t);
+    }
+  })();
+
+  // ---- Next 7 days horizon ribbon ----
+  (function(){
+    const days=[
+      {d:'Sun',n:22,busy:{dad:1,mum:0,maya:2}},
+      {d:'Mon',n:23,busy:{dad:2,mum:1,maya:1}},
+      {d:'Tue',n:24,busy:{dad:0,mum:0,maya:2},note:'school trip'},
+      {d:'Wed',n:25,busy:{dad:0,mum:1,maya:0}},
+      {d:'Thu',n:26,busy:{dad:1,mum:0,maya:1}},
+      {d:'Fri',n:27,busy:{dad:1,mum:1,maya:1}},
+      {d:'Sat',n:28,busy:{dad:0,mum:2,maya:0}}
+    ];
+    const wrap=document.getElementById('horizon');
+    days.forEach(day=>{
+      const total=day.busy.dad+day.busy.mum+day.busy.maya;
+      const col=document.createElement('div');
+      col.className='hday';
+      let orbs='';
+      ['dad','mum','maya'].forEach(p=>{
+        const cnt=day.busy[p];
+        for(let i=0;i<cnt;i++){
+          orbs+=`<span class="orb ${p} ${cnt>=2?'lg':''}"></span>`;
+        }
+      });
+      col.innerHTML=`
+        <div class="dname">${day.d}</div>
+        <div class="dnum">${day.n}</div>
+        <div class="orbs">${total? orbs : '<span class="quiet">·</span>'}</div>
+        <div class="note">${day.note||''}</div>`;
+      wrap.appendChild(col);
+    });
+  })();
+</script>
+</body>
+</html>

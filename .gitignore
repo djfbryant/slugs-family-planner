@@ -10,11 +10,14 @@ out/
 .next/
 .nuxt/
 .cache/
+tsconfig.tsbuildinfo
 
 # Environment / secrets
 .env
 .env.*
 !.env.example
+!.env.local.example
+.data/
 
 # Logs
 *.log
@@ -33,3 +36,5 @@ Thumbs.db
 # Test / coverage
 coverage/
 .nyc_output/
+playwright-report/
+test-results/

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Family Planner — Saturday 21 June</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* LearnFlow tokens */
+    --primary: #F97316;
+    --secondary: #3B82F6;
+    --success: #22C55E;
+    --warning: #EAB308;
+    --error: #EF4444;
+    --surface: #FFFFFF;
+    --border: #E5E7EB;
+
+    /* Person identities (LearnFlow-tonal) */
+    --dad: #3B82F6;        /* blue   */
+    --dad-bg: #DBEAFE;
+    --mum: #A855F7;        /* violet (tonal sibling of blue/orange family) */
+    --mum-bg: #F3E8FF;
+    --maya: #22C55E;       /* green  */
+    --maya-bg: #DCFCE7;
+
+    /* Neutral / muted (past + not-started) */
+    --muted-ink: #9CA3AF;
+    --muted-bg: #F3F4F6;
+    --ink: #1F2937;
+    --ink-soft: #6B7280;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.10);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,.10);
+
+    /* Grid geometry */
+    --grid-start: 7;       /* 07:00 */
+    --grid-end: 21;        /* 21:00 */
+    --hour-h: 58px;        /* px per hour */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #FFF7ED 0%, transparent 60%),
+      radial-gradient(1000px 500px at 0% 110%, #EFF6FF 0%, transparent 55%),
+      #F9FAFB;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    width: 1366px;
+    height: 1024px;
+    max-width: 100vw;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 16px;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header .title-wrap { display: flex; align-items: baseline; gap: 16px; }
+  .header h1 {
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .header .today-pill {
+    font-family: "Poppins";
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--primary);
+    background: #FFEDD5;
+    padding: 6px 14px;
+    border-radius: 9999px;
+  }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 7px 13px;
+    box-shadow: var(--shadow-sm);
+  }
+  .meta-chip .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.18);
+  }
+  .meta-chip .avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--dad); color: #fff;
+    font-size: 11px; font-weight: 700;
+    display: grid; place-items: center;
+    font-family: "Fredoka";
+  }
+  .meta-chip.warn {
+    color: #92400E;
+    background: #FEF9C3;
+    border-color: #FDE68A;
+  }
+  .meta-chip.warn .dot { background: var(--warning); box-shadow: 0 0 0 3px rgba(234,179,8,.18); }
+  .meta-chip .mono { font-family: "Roboto Mono", monospace; font-size: 12px; }
+
+  /* ============ TOP STRIP ============ */
+  .top-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .strip-label {
+    font-family: "Fredoka";
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-right: 12px;
+    border-right: 1px solid var(--border);
+  }
+  .strip-items {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .strip-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+  }
+  .strip-chip .ico { font-size: 16px; }
+  .strip-chip.allday  { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+  .strip-chip.shared  { background: #FFEDD5; color: #C2410C; border-color: #FED7AA; }
+  .strip-chip.feed    { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+  .strip-chip .tag {
+    font-size: 11px; font-weight: 600;
+    background: rgba(255,255,255,.65);
+    padding: 1px 7px; border-radius: 9999px;
+    font-family: "Roboto Mono", monospace;
+  }
+
+  /* ============ MAIN ROW: GRID + WEEK ============ */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  /* ---- Day Grid (hero) ---- */
+  .grid-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .grid-head {
+    display: grid;
+    grid-template-columns: 56px 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .grid-head .corner {
+    display: grid; place-items: center;
+    font-size: 11px; color: var(--muted-ink);
+    font-family: "Roboto Mono", monospace;
+  }
+  .person-head {
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 1px solid var(--border);
+  }
+  .person-head .swatch {
+    width: 38px; height: 38px; border-radius: 50%;
+    color: #fff; font-family: "Fredoka"; font-weight: 700;
+    font-size: 16px; display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .person-head .pname {
+    font-family: "Fredoka"; font-weight: 600; font-size: 18px; line-height: 1.1;
+  }
+  .person-head .prole { font-size: 12px; color: var(--ink-soft); }
+  .ph-dad .swatch  { background: var(--dad); }
+  .ph-mum .swatch  { background: var(--mum); }
+  .ph-maya .swatch { background: var(--maya); }
+
+  .grid-body {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 56px 1fr 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .gutter {
+    position: relative;
+  }
+  .hour-label {
+    position: absolute;
+    right: 8px;
+    transform: translateY(-50%);
+    font-family: "Roboto Mono", monospace;
+    font-size: 11px;
+    color: var(--muted-ink);
+  }
+
+  .person-col {
+    position: relative;
+    border-left: 1px solid var(--border);
+  }
+  /* hour grid lines drawn across columns */
+  .hour-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hour-line {
+    position: absolute;
+    left: 0; right: 0;
+    border-top: 1px solid #F1F2F4;
+  }
+
+  /* events */
+  .event {
+    position: absolute;
+    left: 6px; right: 6px;
+    border-radius: var(--radius-md);
+    padding: 7px 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    border-left-width: 4px;
+  }
+  .event .etime {
+    font-family: "Roboto Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: .9;
+    margin-bottom: 2px;
+  }
+  .event .etitle {
+    font-family: "Poppins";
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  .event.compact { padding: 4px 8px; }
+  .event.compact .etitle { font-size: 13px; }
+
+  /* person tints */
+  .ev-dad  { background: var(--dad-bg);  border-left-color: var(--dad);  color:#1E3A8A; }
+  .ev-mum  { background: var(--mum-bg);  border-left-color: var(--mum);  color:#6B21A8; }
+  .ev-maya { background: var(--maya-bg); border-left-color: var(--maya); color:#166534; }
+
+  /* past / muted state — neutral, not red */
+  .event.past {
+    background: var(--muted-bg) !important;
+    border-left-color: #D1D5DB !important;
+    color: var(--muted-ink) !important;
+    box-shadow: none;
+  }
+  .event.past .etime { opacity: .8; }
+  .event.past::after {
+    content: "✓ done";
+    position: absolute; bottom: 5px; right: 8px;
+    font-size: 10px; font-family: "Roboto Mono", monospace;
+    color: var(--muted-ink);
+  }
+
+  /* NOW line */
+  .now-line {
+    position: absolute;
+    left: 56px; right: 0;
+    height: 0;
+    border-top: 2px solid var(--primary);
+    z-index: 30;
+    pointer-events: none;
+  }
+  .now-flag {
+    position: absolute;
+    left: 0; top: 0;
+    transform: translate(-100%, -50%);
+    background: var(--primary);
+    color: #fff;
+    font-family: "Roboto Mono", monospace;
+    font-weight: 500;
+    font-size: 12px;
+    padding: 3px 8px 3px 9px;
+    border-radius: 9999px 0 0 9999px;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .now-dot {
+    position: absolute; left: 0; top: 0;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--primary);
+    transform: translate(-50%,-50%);
+    box-shadow: 0 0 0 4px rgba(249,115,22,.25);
+  }
+
+  /* ---- Week Overview ---- */
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .week-card h2 {
+    font-family: "Fredoka"; font-weight: 600; font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .week-card .sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+
+  .week-legend {
+    display: flex; gap: 12px; margin-bottom: 12px;
+    font-size: 12px; color: var(--ink-soft);
+  }
+  .week-legend span { display:inline-flex; align-items:center; gap:5px; }
+  .lg-dot { width: 9px; height: 9px; border-radius: 50%; display:inline-block; }
+  .lg-dad{background:var(--dad);} .lg-mum{background:var(--mum);} .lg-maya{background:var(--maya);}
+
+  .week-rows { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .day-row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    background: #FBFBFC;
+    border: 1px solid var(--border);
+  }
+  .day-row.busy {
+    background: #FFF7ED;
+    border-color: #FED7AA;
+  }
+  .day-row .dname {
+    font-family: "Fredoka"; font-weight: 600; font-size: 14px;
+  }
+  .day-row .dname small { display:block; font-family:"Poppins"; font-weight:500; font-size:11px; color:var(--ink-soft); }
+  .day-row.busy .dname small { color: var(--primary); }
+
+  .dots {
+    display: flex; align-items: center; gap: 12px;
+    justify-content: flex-end;
+  }
+  .person-dots { display: flex; align-items: center; gap: 3px; }
+  .pd {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .pd.dad{background:var(--dad);} .pd.mum{background:var(--mum);} .pd.maya{background:var(--maya);}
+  .pd.empty { background: transparent; box-shadow: inset 0 0 0 2px var(--border); }
+  .count-badge {
+    min-width: 22px; text-align: center;
+    font-family: "Roboto Mono", monospace; font-size: 12px; font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .day-row.busy .count-badge { color: var(--primary); }
+  .day-row .note { font-size:11px; color: var(--ink-soft); font-style: italic; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 0 4px;
+  }
+  .footer .left { display:flex; gap: 16px; align-items:center; }
+  .footer .legend { display:flex; gap:12px; }
+  .footer .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:11px; height:11px; border-radius:50%; display:inline-block; }
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="title-wrap">
+        <h1>Good afternoon, Bryants</h1>
+        <span class="today-pill">Saturday · 21 June 2026</span>
+      </div>
+      <div class="header-right">
+        <div class="meta-chip warn" title="One feed could not refresh">
+          <span class="dot"></span> 1 feed failed to refresh
+        </div>
+        <div class="meta-chip">
+          <span class="dot"></span> Updates every 15 min · <span class="mono">last 13:18</span>
+        </div>
+        <div class="meta-chip">
+          <span class="avatar">D</span> Signed in · Dad
+        </div>
+      </div>
+    </header>
+
+    <!-- TOP STRIP -->
+    <section class="top-strip" aria-label="All-day and shared events">
+      <div class="strip-label">Today &amp;<br/>Shared</div>
+      <div class="strip-items">
+        <span class="strip-chip allday"><span class="ico">🎓</span> Summer term ends <span class="tag">all-day</span></span>
+        <span class="strip-chip shared"><span class="ico">♻️</span> Bin day — recycling <span class="tag">all-day</span></span>
+        <span class="strip-chip shared"><span class="ico">🎂</span> Grandad's birthday <span class="tag">family</span></span>
+        <span class="strip-chip feed"><span class="ico">🍽️</span> Family lunch @ The Oak <span class="tag">shared feed</span></span>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- DAY GRID -->
+      <section class="grid-card" aria-label="Today's schedule by person">
+        <div class="grid-head">
+          <div class="corner">07–21</div>
+          <div class="person-head ph-dad">
+            <div class="swatch">D</div>
+            <div><div class="pname">You</div><div class="prole">Dad</div></div>
+          </div>
+          <div class="person-head ph-mum">
+            <div class="swatch">S</div>
+            <div><div class="pname">Sarah</div><div class="prole">Mum</div></div>
+          </div>
+          <div class="person-head ph-maya">
+            <div class="swatch">M</div>
+            <div><div class="pname">Maya</div><div class="prole">Daughter · 7</div></div>
+          </div>
+        </div>
+
+        <div class="grid-body" id="gridBody">
+          <!-- Gutter + hour labels injected by JS -->
+          <div class="gutter" id="gutter"></div>
+          <div class="person-col" id="col-dad"></div>
+          <div class="person-col" id="col-mum"></div>
+          <div class="person-col" id="col-maya"></div>
+
+          <!-- shared hour lines + now line overlay -->
+          <div class="hour-lines" id="hourLines" style="left:56px;"></div>
+          <div class="now-line" id="nowLine">
+            <span class="now-flag" id="nowFlag">NOW 13:20</span>
+            <span class="now-dot"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEK OVERVIEW -->
+      <aside class="week-card" aria-label="Next 7 days overview">
+        <h2>Week ahead</h2>
+        <div class="sub">Sun 22 → Sat 28 · events per person</div>
+        <div class="week-legend">
+          <span><i class="lg-dot lg-dad"></i> Dad</span>
+          <span><i class="lg-dot lg-mum"></i> Mum</span>
+          <span><i class="lg-dot lg-maya"></i> Maya</span>
+        </div>
+        <div class="week-rows" id="weekRows"></div>
+      </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="left">
+        <div class="legend">
+          <span><i class="sw" style="background:var(--dad)"></i> You (Dad)</span>
+          <span><i class="sw" style="background:var(--mum)"></i> Sarah (Mum)</span>
+          <span><i class="sw" style="background:var(--maya)"></i> Maya</span>
+          <span><i class="sw" style="background:var(--muted-ink)"></i> Past / done</span>
+        </div>
+      </div>
+      <div>Display hours 07:00–21:00 · grey = already happened, no action needed</div>
+    </footer>
+
+  </div>
+
+<script>
+  const GRID_START = 7, GRID_END = 21;
+  const NOW = 13 + 20/60; // 13:20
+
+  const grid = document.getElementById('gridBody');
+  // measure available height for the body to compute px-per-hour
+  function layout() {
+    const bodyH = grid.clientHeight;
+    const hours = GRID_END - GRID_START;
+    const pxPerHour = bodyH / hours;
+    grid.style.setProperty('--pph', pxPerHour);
+
+    const yOf = (t) => (t - GRID_START) * pxPerHour;
+
+    // hour labels in gutter
+    const gutter = document.getElementById('gutter');
+    gutter.innerHTML = '';
+    for (let h = GRID_START; h <= GRID_END; h++) {
+      const el = document.createElement('div');
+      el.className = 'hour-label';
+      el.style.top = yOf(h) + 'px';
+      el.textContent = String(h).padStart(2,'0') + ':00';
+      gutter.appendChild(el);
+    }
+    // hour lines overlay
+    const lines = document.getElementById('hourLines');
+    lines.innerHTML = '';
+    for (let h = GRID_START; h <= GRID_END; h++) {
+      const l = document.createElement('div');
+      l.className = 'hour-line';
+      l.style.top = yOf(h) + 'px';
+      lines.appendChild(l);
+    }
+
+    // now line
+    document.getElementById('nowLine').style.top = yOf(NOW) + 'px';
+
+    // events
+    renderEvents(yOf, pxPerHour);
+  }
+
+  // event data: [startHour, endHour, title, lane(0/1 for overlap split), lanes(total)]
+  const events = {
+    dad: [
+      {s:9, e:10, t:'Gym'},
+      {s:14, e:15.5, t:'Dentist'},
+    ],
+    mum: [
+      {s:11, e:12, t:'Yoga'},
+      {s:18.5, e:20, t:'Book club'},
+    ],
+    maya: [
+      {s:10, e:11, t:'Swimming lesson'},
+      // overlapping pair:
+      {s:15, e:16.5, t:"Olivia's birthday party", lane:0, lanes:2},
+      {s:15.5, e:16, t:'Pick up cake', lane:1, lanes:2, compact:true},
+    ],
+  };
+
+  function fmt(t){
+    const h = Math.floor(t); const m = Math.round((t-h)*60);
+    return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  }
+
+  function renderEvents(yOf, pph) {
+    for (const person of ['dad','mum','maya']) {
+      const col = document.getElementById('col-'+person);
+      col.innerHTML = '';
+      for (const ev of events[person]) {
+        const el = document.createElement('div');
+        const past = ev.e <= NOW;
+        el.className = 'event ev-'+person + (past ? ' past':'') + (ev.compact?' compact':'');
+        const top = yOf(ev.s);
+        const h = (ev.e - ev.s) * pph;
+        el.style.top = top + 'px';
+        el.style.height = (h - 4) + 'px';
+
+        // overlap lane handling
+        if (ev.lanes) {
+          const gap = 4;
+          const w = `calc((100% - 12px - ${gap*(ev.lanes-1)}px) / ${ev.lanes})`;
+          el.style.left = `calc(6px + (${w} + ${gap}px) * ${ev.lane})`;
+          el.style.width = w;
+          el.style.right = 'auto';
+          el.style.zIndex = 10 + ev.lane;
+        }
+
+        el.innerHTML = `<div class="etime">${fmt(ev.s)}–${fmt(ev.e)}</div>`+
+                       `<div class="etitle">${ev.t}</div>`;
+        col.appendChild(el);
+      }
+    }
+  }
+
+  // Week overview data
+  const week = [
+    {d:'Sun', n:'22', dad:1, mum:0, maya:2},
+    {d:'Mon', n:'23', dad:2, mum:1, maya:1},
+    {d:'Tue', n:'24', dad:0, mum:0, maya:2, note:'school trip'},
+    {d:'Wed', n:'25', dad:0, mum:1, maya:0},
+    {d:'Thu', n:'26', dad:1, mum:0, maya:1},
+    {d:'Fri', n:'27', dad:1, mum:1, maya:1},
+    {d:'Sat', n:'28', dad:0, mum:2, maya:0},
+  ];
+
+  function renderWeek() {
+    const host = document.getElementById('weekRows');
+    host.innerHTML = '';
+    for (const day of week) {
+      const total = day.dad + day.mum + day.maya;
+      const busy = total >= 3;
+      const row = document.createElement('div');
+      row.className = 'day-row' + (busy ? ' busy':'');
+
+      const people = [['dad',day.dad],['mum',day.mum],['maya',day.maya]];
+      let dotsHtml = '';
+      for (const [p,c] of people) {
+        let pdots = '';
+        if (c === 0) {
+          pdots = `<span class="pd empty"></span>`;
+        } else {
+          for (let i=0;i<c;i++) pdots += `<span class="pd ${p}"></span>`;
+        }
+        dotsHtml += `<span class="person-dots">${pdots}</span>`;
+      }
+
+      row.innerHTML = `
+        <div class="dname">${day.d} ${day.n}${day.note?`<small>${day.note}</small>`:''}</div>
+        <div class="dots">
+          ${dotsHtml}
+          <span class="count-badge">${total}</span>
+        </div>`;
+      host.appendChild(row);
+    }
+  }
+
+  renderWeek();
+  // layout after fonts/paint so clientHeight is correct
+  window.addEventListener('load', () => requestAnimationFrame(layout));
+  window.addEventListener('resize', layout);
+  // initial attempt
+  requestAnimationFrame(layout);
+</script>
+</body>
+</html>
